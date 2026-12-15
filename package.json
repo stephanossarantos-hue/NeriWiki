@@ -1,0 +1,19 @@
+{
+  "name": "studioforge-website-builder",
+  "version": "1.0.0",
+  "description": "Full-stack website builder with independent desktop/mobile layouts, CORNERS control, light/dark builder theme, secure admin auth, media uploads, and persistent public publishing.",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "express-rate-limit": "^7.5.0",
+    "helmet": "^8.0.0",
+    "multer": "^1.4.5-lts.1"
+  }
+}
