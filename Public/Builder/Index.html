@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudioForge Builder — Administrator Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/builder/builder.css" />
+</head>
+<body>
+  <!-- ADMINISTRATOR LOGIN VIEW -->
+  <section class="auth-screen" id="authScreen">
+    <div class="auth-card">
+      <div class="auth-badge">Private Administrator Access</div>
+      <h1>StudioForge Builder</h1>
+      <p class="auth-subtitle">Sign in with your administrator credentials to design, save, and publish your website.</p>
+      <form id="loginForm" class="auth-form">
+        <label class="field-label">
+          <span>Password</span>
+          <input type="password" id="loginPassword" name="password" autocomplete="current-password" required placeholder="Enter password" />
+        </label>
+        <div class="auth-error" id="loginError" role="alert"></div>
+        <button type="submit" class="btn-primary btn-full" id="loginSubmitBtn">Unlock Editor</button>
+      </form>
+      <div class="auth-footer-link">
+        <a href="/">← View Public Website</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUILDER WORKSPACE SHELL -->
+  <div class="builder-app hidden" id="builderApp">
+    <!-- Top Bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu">☰</button>
+        <div class="brand-mark">
+          <span class="brand-pulse"></span>
+          <span>StudioForge</span>
+        </div>
+        <span class="publish-pill" id="publishStatusBadge">Draft</span>
+      </div>
+
+      <div class="topbar-center">
+        <div class="device-switch" role="group" aria-label="Editing Device Mode">
+          <button type="button" class="device-btn active" id="modeDesktopBtn" data-mode="desktop">🖥 Desktop</button>
+          <button type="button" class="device-btn" id="modeMobileBtn" data-mode="mobile">📱 Mobile</button>
+        </div>
+        <button type="button" class="ghost-btn" id="previewToggleBtn">👁 Preview</button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="secondary-btn" id="saveChangesTopBtn">💾 SAVE CHANGES</button>
+        <button type="button" class="primary-btn" id="publishTopBtn">🚀 Publish Live</button>
+        <a href="/" target="_blank" rel="noopener noreferrer" class="ghost-btn">🌐 Public Site</a>
+        <button type="button" class="danger-ghost-btn" id="logoutBtn">Logout</button>
+      </div>
+    </header>
+
+    <div class="toast-bar hidden" id="toastBar"></div>
+
+    <div class="workspace-body">
+      <!-- Collapsible Left Sidebar Menu -->
+      <aside class="sidebar" id="sidebar">
+        <div class="sidebar-nav" id="sidebarNav">
+          <button type="button" class="nav-item active" data-panel="elements">＋ Add text</button>
+          <button type="button" class="nav-item" data-action="add-image">🖼 Add image</button>
+          <button type="button" class="nav-item" data-action="add-video">🎬 Add video</button>
+          <button type="button" class="nav-item" data-panel="background">🎨 Background settings</button>
+          <button type="button" class="nav-item" data-panel="typography">🔤 Typography settings</button>
+          <button type="button" class="nav-item" data-panel="layout">📐 Layout settings</button>
+          <button type="button" class="nav-item" data-action="mode-desktop">🖥 Desktop editor</button>
+          <button type="button" class="nav-item" data-action="mode-mobile">📱 Mobile editor</button>
+          <button type="button" class="nav-item" data-action="toggle-preview">👁 Website preview</button>
+          <button type="button" class="nav-item" data-action="save-changes">💾 Save changes</button>
+          <button type="button" class="nav-item" data-panel="publish">📡 Publish status</button>
+          <button type="button" class="nav-item" data-panel="settings">⚙ Website settings</button>
+        </div>
+
+        <!-- Contextual Settings Panel Inside Sidebar -->
+        <div class="sidebar-panel" id="sidebarPanel"></div>
+      </aside>
+
+      <!-- Main Canvas Area -->
+      <main class="canvas-stage" id="canvasStage">
+        <div class="canvas-toolbar">
+          <div class="canvas-info">
+            <span id="activeModeLabel">Editing Mode: Desktop</span>
+            <span class="dot-sep">•</span>
+            <span id="activeCornersLabel">CORNERS: 18px</span>
+            <span class="dot-sep">•</span>
+            <span id="saveStateLabel">Saved</span>
+          </div>
+          <div class="canvas-quick-actions">
+            <button type="button" class="mini-btn" id="addSectionBtn">+ Add Section</button>
+            <button type="button" class="mini-btn" id="addButtonBtn">+ Add Button</button>
+            <button type="button" class="mini-btn" id="addCardBtn">+ Add Card</button>
+          </div>
+        </div>
+
+        <div class="canvas-scroll" id="canvasScroll">
+          <div class="editor-canvas" id="editorCanvas"></div>
+        </div>
+      </main>
+
+      <!-- Right Inspector for Selected Element -->
+      <aside class="inspector" id="inspectorPanel">
+        <div class="inspector-header">
+          <h3>Element Inspector</h3>
+          <span class="inspector-tag" id="selectedTypeBadge">None</span>
+        </div>
+        <div class="inspector-body" id="inspectorBody">
+          <p class="muted-hint">Click any text, image, video, button, or card on the canvas to edit its properties, position, crop, or actions.</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Hidden file input for device image/video uploads -->
+  <input type="file" id="mediaFileInput" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm,video/quicktime" class="hidden" />
+
+  <script src="/builder/builder.js"></script>
+</body>
+</html>
